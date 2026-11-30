@@ -11,5 +11,10 @@ data class ShoppingItem(
     val unit: String,
     val isChecked: Boolean = false,
     val category: String = "其他",
-    val addedDate: Long = System.currentTimeMillis()
-)
+    val addedDate: Long = System.currentTimeMillis(),
+    val suggestedLocation: String = "",
+    val suggestedDays: Int = 0
+) {
+    fun displayEmoji(): String = IngredientPresets.emojiFor(name, category)
+    fun formattedQuantity(): String = DateUtils.formatQuantity(quantity)
+}

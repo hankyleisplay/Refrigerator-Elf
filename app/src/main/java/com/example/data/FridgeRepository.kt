@@ -7,6 +7,10 @@ class FridgeRepository(private val fridgeDao: FridgeDao) {
     // --- Fridge Items ---
     val allFridgeItems: Flow<List<FridgeItem>> = fridgeDao.getAllFridgeItems()
 
+    suspend fun getAllFridgeItemsOnce(): List<FridgeItem> {
+        return fridgeDao.getAllFridgeItemsOnce()
+    }
+
     suspend fun getFridgeItemById(id: Int): FridgeItem? {
         return fridgeDao.getFridgeItemById(id)
     }
@@ -30,6 +34,10 @@ class FridgeRepository(private val fridgeDao: FridgeDao) {
     // --- Shopping Items ---
     val allShoppingItems: Flow<List<ShoppingItem>> = fridgeDao.getAllShoppingItems()
 
+    suspend fun getAllShoppingItemsOnce(): List<ShoppingItem> {
+        return fridgeDao.getAllShoppingItemsOnce()
+    }
+
     suspend fun insertShoppingItem(item: ShoppingItem) {
         fridgeDao.insertShoppingItem(item)
     }
@@ -48,5 +56,30 @@ class FridgeRepository(private val fridgeDao: FridgeDao) {
 
     suspend fun deleteCheckedShoppingItems() {
         fridgeDao.deleteCheckedShoppingItems()
+    }
+
+    // --- Zero-Waste Consumption Records ---
+    val allConsumptionRecords: Flow<List<ConsumptionRecord>> = fridgeDao.getAllConsumptionRecords()
+
+    suspend fun logConsumption(
+        itemName: String,
+        category: String,
+        quantity: Double,
+        unit: String,
+        action: ConsumptionAction
+    ) {
+        fridgeDao.insertConsumptionRecord(
+            ConsumptionRecord(
+                itemName = itemName,
+                category = category,
+                quantity = quantity,
+                unit = unit,
+                action = action.name
+            )
+        )
+    }
+
+    suspend fun clearConsumptionRecords() {
+        fridgeDao.clearConsumptionRecords()
     }
 }
